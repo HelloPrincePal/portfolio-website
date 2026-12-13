@@ -28,6 +28,7 @@ export const projects: Project[] = [
     description:
       "Copy the debug info from a YouTube ad, paste it into the site, and get the link to that ad.",
     status: "live",
+    url: "https://www.adgrabber.in/",
     featured: true,
     tags: ["Web app", "YouTube"],
   },
@@ -37,6 +38,7 @@ export const projects: Project[] = [
     description:
       "Share your Android phone’s internet with your Mac over a USB-C cable. Install it with a single terminal command.",
     status: "live",
+    url: "https://github.com/HelloPrincePal/DroidTether",
     featured: true,
     tags: ["macOS", "CLI", "Open source"],
   },
