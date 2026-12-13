@@ -42,6 +42,13 @@ export const projects: Project[] = [
     featured: true,
     tags: ["macOS", "CLI", "Open source"],
   },
-  // Placeholder: replace with your third project.
-  { id: "project-3", name: "Project three", description: "Something I’m building right now.", status: "in-progress", tags: ["AI"] },
+  {
+    id: "snapmap",
+    name: "SnapMap",
+    description:
+      "Generate, colour and export clean SVG maps of the world, any country or any state, right in the browser.",
+    status: "live",
+    url: "https://helloprincepal.github.io/SnapMap/",
+    tags: ["Web app", "SVG", "Open source"],
+  },
 ];
