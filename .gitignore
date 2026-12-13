@@ -1,0 +1,12 @@
+node_modules
+.next
+.DS_Store
+.env*.local
+.env
+
+# local-only
+.claude/
+design-assets/
+next-env.d.ts
+*.tsbuildinfo
+.vercel

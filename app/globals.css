@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+/* ───────── Design tokens ─────────
+   Every colour, font and radius used on the site comes from here.
+   Use the Tailwind utilities (bg-paper, text-ink, rounded-pill, font-display…). */
+@theme {
+  --color-paper: #f6f3ec;
+  --color-paper-2: #ede8dc;
+  --color-ink: #2b1b17;
+  --color-ink-soft: #7a6c66;
+  --color-sky: #dce8f7;
+  --color-sky-deep: #9cc7f0;
+  --color-grid: rgb(43 27 23 / 0.06);
+
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-pill: 999px;
+  --ease-out-back: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background: var(--color-paper);
+  }
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+  }
+  ::selection {
+    background: var(--color-sky-deep);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+    border-radius: 12px;
+  }
+}
+
+/* Graph-paper background, reused by any section that wants it */
+.bg-grid {
+  background-image:
+    linear-gradient(var(--color-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+.obj img { filter: drop-shadow(0 18px 18px rgb(43 27 23 / 0.18)); pointer-events: none; -webkit-user-drag: none; }
+
+/* Display type: soft, characterful serif */
+.display { font-family: var(--font-display); font-variation-settings: "SOFT" 60, "WONK" 1; }
+
+@media (pointer: coarse) { .cursor-blob { display: none; } }
+
+/* Logo strip marquee (below lg). Pauses on hover; static and scrollable if motion is reduced. */
+@keyframes marquee { to { transform: translateX(-50%); } }
+.marquee { animation: marquee 28s linear infinite; }
+.marquee:hover { animation-play-state: paused; }
+.marquee-mask { mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+@media (prefers-reduced-motion: reduce) {
+  .marquee { animation: none; }
+  .marquee-mask { overflow-x: auto; }
+}
+
+/* About: vinyl + equalizer */
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes eq { from { transform: scaleY(0.25); } to { transform: scaleY(1); } }
