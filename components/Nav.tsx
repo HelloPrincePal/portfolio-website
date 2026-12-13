@@ -8,7 +8,7 @@ import { nav, profile } from "@/lib/content";
 function useActiveSection() {
   const [active, setActive] = useState<string>("home");
   useEffect(() => {
-    const els = nav.map((n) => document.getElementById(n.id)).filter(Boolean) as HTMLElement[];
+    const els = nav.filter((n) => !n.href).map((n) => document.getElementById(n.id)).filter(Boolean) as HTMLElement[];
     const io = new IntersectionObserver(
       (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
       { rootMargin: "-45% 0px -45% 0px" },
@@ -45,7 +45,8 @@ export function Nav() {
           {nav.map((item) => (
             <a
               key={item.id}
-              href={`#${item.id}`}
+              href={item.href ?? `#${item.id}`}
+              {...(item.href ? { target: "_blank", rel: "noopener" } : {})}
               data-cursor
               aria-current={active === item.id ? "page" : undefined}
               className="group/link relative isolate rounded-pill px-4 py-2 text-[0.8rem] font-medium text-ink/70 transition-colors hover:text-ink aria-[current=page]:text-ink"
@@ -58,8 +59,8 @@ export function Nav() {
                 />
               )}
               <span className="roll relative block overflow-hidden">
-                <span className="block transition-transform duration-300 ease-[cubic-bezier(0.7,0,0.2,1)] group-hover/link:-translate-y-full">{item.label}</span>
-                <span aria-hidden className="absolute inset-0 block translate-y-full transition-transform duration-300 ease-[cubic-bezier(0.7,0,0.2,1)] group-hover/link:translate-y-0">{item.label}</span>
+                <span className="block transition-transform duration-300 ease-[cubic-bezier(0.7,0,0.2,1)] group-hover/link:-translate-y-full">{item.label}{item.href && " ↗"}</span>
+                <span aria-hidden className="absolute inset-0 block translate-y-full transition-transform duration-300 ease-[cubic-bezier(0.7,0,0.2,1)] group-hover/link:translate-y-0">{item.label}{item.href && " ↗"}</span>
               </span>
             </a>
           ))}
@@ -93,12 +94,13 @@ export function Nav() {
             {nav.map((item) => (
               <li key={item.id}>
                 <a
-                  href={`#${item.id}`}
+                  href={item.href ?? `#${item.id}`}
+                  {...(item.href ? { target: "_blank", rel: "noopener" } : {})}
                   onClick={() => setOpen(false)}
                   aria-current={active === item.id ? "page" : undefined}
                   className="flex items-center justify-between rounded-full px-4 py-3 text-sm font-medium aria-[current=page]:bg-white/70"
                 >
-                  {item.label}
+                  {item.label}{item.href && " ↗"}
                   {active === item.id && <span className="size-1.5 rounded-full bg-ink" />}
                 </a>
               </li>

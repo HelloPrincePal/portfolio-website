@@ -48,12 +48,20 @@ export const caseStudies = [
   },
 ];
 
-export const nav = [
-  { id: "home", label: "Home" },
+export type NavItem = {
+  id: string;
+  label: string;
+  /** Set for links that leave the page. They open in a new tab and have no scroll-spy. */
+  href?: string;
+};
+
+// "Home" is the name on the left, so it isn't repeated here.
+export const nav: NavItem[] = [
   { id: "work", label: "Work" },
   { id: "projects", label: "Projects" },
   { id: "thinking", label: "Thinking" },
   // { id: "about", label: "About" }, // add back when the About section ships (see /explore/about)
-] as const;
+  { id: "resume", label: "Resume", href: "/resume?src=nav" },
+];
 
-export type SectionId = (typeof nav)[number]["id"] | "contact";
+export type SectionId = "home" | "work" | "projects" | "thinking" | "about" | "contact";
