@@ -76,12 +76,30 @@
   background-position: 0 0;
   background-size: calc(var(--frames) * 100%) 100%;
 }
-.obj[data-active="true"] .sprite {
+.obj[data-active="true"] .sprite:not([data-pp]) {
   animation: sprite-play 0.96s steps(var(--steps)) both;
 }
 @keyframes sprite-play {
   to { background-position: 100% 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .obj[data-active="true"] .sprite { animation: none; }
+  .obj[data-active="true"] .sprite:not([data-pp]) { animation: none; }
+}
+
+/* Ping-pong objects (laptop): frames forward then back, with a zoom in and out over the same 1.9s. */
+.sprite[data-pp][data-play="true"] {
+  animation:
+    sprite-pingpong 1.92s steps(var(--steps)) both,
+    sprite-zoom 1.92s cubic-bezier(0.45, 0, 0.55, 1) both;
+}
+@keyframes sprite-pingpong {
+  0%, 100% { background-position: 0 0; }
+  50% { background-position: 100% 0; }
+}
+@keyframes sprite-zoom {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.22); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sprite[data-pp][data-play="true"] { animation: none; }
 }

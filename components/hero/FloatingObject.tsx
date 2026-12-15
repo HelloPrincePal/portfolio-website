@@ -12,6 +12,8 @@ export type ObjectSpec = {
   sprite: string;
   /** Number of frames in the sprite sheet. */
   frames: number;
+  /** Play the frames forward then backward, with a zoom in/out, and always finish the whole cycle (e.g. laptop opens then closes). */
+  pingpong?: boolean;
   /** Section to scroll to on click. Omit for toys that only play an animation. */
   target?: string;
   /** Parallax strength: bigger = moves more with the pointer. */
@@ -38,9 +40,16 @@ export function FloatingObject({
   const [hovered, setHovered] = useState(false);
   const [fired, setFired] = useState(false);
   const [canDrag, setCanDrag] = useState(false);
+  const [playing, setPlaying] = useState(false);
   const dragged = useRef(false);
 
   useEffect(() => setCanDrag(window.matchMedia("(pointer: fine)").matches), []);
+  // Ping-pong objects start their cycle on hover/tap and finish it even if the pointer leaves early.
+  const active = hovered || fired;
+  useEffect(() => {
+    if (spec.pingpong && active) setPlaying(true);
+  }, [active, spec.pingpong]);
+
   const x = useSpring(useTransform(px, [-1, 1], [-spec.depth * 18, spec.depth * 18]), { stiffness: 80, damping: 18 });
   const y = useSpring(useTransform(py, [-1, 1], [-spec.depth * 18, spec.depth * 18]), { stiffness: 80, damping: 18 });
 
@@ -96,6 +105,9 @@ export function FloatingObject({
               role="img"
               aria-label={spec.label}
               className="sprite aspect-square w-full"
+              data-pp={spec.pingpong ? "" : undefined}
+              data-play={spec.pingpong ? playing : undefined}
+              onAnimationEnd={(e) => e.animationName === "sprite-pingpong" && setPlaying(false)}
               style={{ backgroundImage: `url(${spec.sprite})`, "--frames": spec.frames, "--steps": spec.frames - 1 } as React.CSSProperties}
             />
           </motion.div>
