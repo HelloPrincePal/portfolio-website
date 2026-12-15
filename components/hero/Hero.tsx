@@ -11,12 +11,12 @@ import { FloatingObject, type ObjectSpec } from "./FloatingObject";
 // Sprite sheets live in /public/objects. Rebuild them with `python3 scripts/build-sprites.py`.
 // The sprite plays once on hover, tap and focus; the click `fx` is just a small extra nudge.
 const objects: ObjectSpec[] = [
-  { id: "folder", sprite: "/objects/folder-sprite.webp", frames: 24, label: "My work", target: "work", depth: 0.8, rotate: -4, floatSeconds: 5.2,
+  { id: "folder", sprite: "/objects/folder-sprite.webp", frames: 24, pingpong: true, label: "My work", target: "work", depth: 0.8, rotate: -4, floatSeconds: 5.2,
     m: { x: "6%", y: "15%", w: "min(24vw,120px)" }, d: { x: "17%", y: "16%", w: "clamp(121px,12.1vw,209px)" },
-    fx: { y: [0, -10, 0] } },
-  { id: "cube", sprite: "/objects/cube-sprite.webp", frames: 24, label: "Solve me", depth: 1.2, rotate: 6, floatSeconds: 4.8,
+    fx: {} },
+  { id: "cube", sprite: "/objects/cube-sprite.webp", frames: 24, pingpong: true, label: "Solve me", depth: 1.2, rotate: 6, floatSeconds: 4.8,
     m: { x: "38%", y: "13%", w: "min(24vw,120px)" }, d: { x: "12%", y: "44%", w: "clamp(99px,9.9vw,176px)" },
-    fx: { scale: [1, 1.08, 1] } },
+    fx: {} },
   { id: "plane", sprite: "/objects/plane-sprite.webp", frames: 24, label: "Say hello", target: "contact", depth: 0.7, rotate: -8, floatSeconds: 5.8,
     m: { x: "41%", y: "73%", w: "min(18vw,90px)" }, d: { x: "76%", y: "46%", w: "clamp(77px,7.7vw,143px)" },
     fx: { x: [0, 40, 0], y: [0, -40, 0] } },
