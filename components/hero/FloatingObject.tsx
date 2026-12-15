@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion, useSpring, useTransform, type MotionValue } from "motion/react";
+import { animate, motion, useMotionValue, useReducedMotion, useSpring, useTransform, type MotionValue } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 
 type Fx = { x?: number[]; y?: number[]; rotate?: number[]; scale?: number[] };
@@ -12,7 +12,7 @@ export type ObjectSpec = {
   sprite: string;
   /** Number of frames in the sprite sheet. */
   frames: number;
-  /** Play the frames forward then backward, with a zoom in/out, and always finish the whole cycle (e.g. laptop opens then closes). */
+  /** Frames follow the pointer: play forward (with a zoom in) while hovered, and reverse (zoom out) on hover-off. */
   pingpong?: boolean;
   /** Section to scroll to on click. Omit for toys that only play an animation. */
   target?: string;
@@ -40,15 +40,22 @@ export function FloatingObject({
   const [hovered, setHovered] = useState(false);
   const [fired, setFired] = useState(false);
   const [canDrag, setCanDrag] = useState(false);
-  const [playing, setPlaying] = useState(false);
   const dragged = useRef(false);
 
   useEffect(() => setCanDrag(window.matchMedia("(pointer: fine)").matches), []);
-  // Ping-pong objects start their cycle on hover/tap and finish it even if the pointer leaves early.
+  // Ping-pong objects: a frame counter glides to the last frame while active, and back to 0 when not.
+  // It starts from wherever it is, so a quick hover-off reverses smoothly from mid-way.
   const active = hovered || fired;
+  const last = spec.frames - 1;
+  const frame = useMotionValue(0);
+  const framePos = useTransform(frame, (v) => `${(Math.round(v) / last) * 100}% 0`);
+  const zoom = useTransform(frame, [0, last], [1, 1.22]);
   useEffect(() => {
-    if (spec.pingpong && active) setPlaying(true);
-  }, [active, spec.pingpong]);
+    if (!spec.pingpong || reduce) return;
+    const target = active ? last : 0;
+    const c = animate(frame, target, { duration: (0.96 * Math.abs(target - frame.get())) / last, ease: "linear" });
+    return () => c.stop();
+  }, [active, spec.pingpong, reduce, frame, last]);
 
   const x = useSpring(useTransform(px, [-1, 1], [-spec.depth * 18, spec.depth * 18]), { stiffness: 80, damping: 18 });
   const y = useSpring(useTransform(py, [-1, 1], [-spec.depth * 18, spec.depth * 18]), { stiffness: 80, damping: 18 });
@@ -56,7 +63,7 @@ export function FloatingObject({
   const activate = () => {
     if (dragged.current) return;
     setFired(true);
-    window.setTimeout(() => setFired(false), 900);
+    window.setTimeout(() => setFired(false), spec.pingpong ? 1700 : 900); // taps have no hover-off, so hold open, then reverse
     if (spec.target) {
       window.setTimeout(() => document.getElementById(spec.target!)?.scrollIntoView({ behavior: "smooth" }), 450);
     }
@@ -101,14 +108,19 @@ export function FloatingObject({
           transition={{ duration: spec.floatSeconds, repeat: Infinity, ease: "easeInOut" }}
         >
           <motion.div animate={fired ? spec.fx : { x: 0, y: 0, rotate: 0, scale: 1 }} transition={{ duration: 0.8, ease: "easeInOut" }}>
-            <div
+            <motion.div
               role="img"
               aria-label={spec.label}
               className="sprite aspect-square w-full"
               data-pp={spec.pingpong ? "" : undefined}
-              data-play={spec.pingpong ? playing : undefined}
-              onAnimationEnd={(e) => e.animationName === "sprite-pingpong" && setPlaying(false)}
-              style={{ backgroundImage: `url(${spec.sprite})`, "--frames": spec.frames, "--steps": spec.frames - 1 } as React.CSSProperties}
+              style={
+                {
+                  backgroundImage: `url(${spec.sprite})`,
+                  "--frames": spec.frames,
+                  "--steps": spec.frames - 1,
+                  ...(spec.pingpong && !reduce ? { backgroundPosition: framePos, scale: zoom } : {}),
+                } as React.CSSProperties
+              }
             />
           </motion.div>
         </motion.div>
