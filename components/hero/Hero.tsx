@@ -12,22 +12,22 @@ import { FloatingObject, type ObjectSpec } from "./FloatingObject";
 // The sprite plays once on hover, tap and focus; the click `fx` is just a small extra nudge.
 const objects: ObjectSpec[] = [
   { id: "folder", sprite: "/objects/folder-sprite.webp", frames: 24, label: "My work", target: "work", depth: 0.8, rotate: -4, floatSeconds: 5.2,
-    m: { x: "6%", y: "15%", w: "min(24vw,120px)" }, d: { x: "17%", y: "16%", w: "clamp(110px,11vw,190px)" },
+    m: { x: "6%", y: "15%", w: "min(24vw,120px)" }, d: { x: "17%", y: "16%", w: "clamp(121px,12.1vw,209px)" },
     fx: { y: [0, -10, 0] } },
   { id: "cube", sprite: "/objects/cube-sprite.webp", frames: 24, label: "Solve me", depth: 1.2, rotate: 6, floatSeconds: 4.8,
-    m: { x: "38%", y: "13%", w: "min(24vw,120px)" }, d: { x: "12%", y: "44%", w: "clamp(90px,9vw,160px)" },
+    m: { x: "38%", y: "13%", w: "min(24vw,120px)" }, d: { x: "12%", y: "44%", w: "clamp(99px,9.9vw,176px)" },
     fx: { scale: [1, 1.08, 1] } },
   { id: "plane", sprite: "/objects/plane-sprite.webp", frames: 24, label: "Say hello", target: "contact", depth: 0.7, rotate: -8, floatSeconds: 5.8,
-    m: { x: "41%", y: "73%", w: "min(18vw,90px)" }, d: { x: "76%", y: "46%", w: "clamp(70px,7vw,130px)" },
+    m: { x: "41%", y: "73%", w: "min(18vw,90px)" }, d: { x: "76%", y: "46%", w: "clamp(77px,7.7vw,143px)" },
     fx: { x: [0, 40, 0], y: [0, -40, 0] } },
   { id: "laptop", sprite: "/objects/laptop-sprite.webp", frames: 24, label: "Projects", target: "projects", depth: 1.1, rotate: 5, floatSeconds: 6.1,
-    m: { x: "5%", y: "78%", w: "min(30vw,150px)" }, d: { x: "68%", y: "9%", w: "clamp(130px,13vw,230px)" },
+    m: { x: "5%", y: "78%", w: "min(30vw,150px)" }, d: { x: "68%", y: "9%", w: "clamp(143px,14.3vw,253px)" },
     fx: { scale: [1, 1.06, 1] } },
   { id: "brain", sprite: "/objects/brain-sprite.webp", frames: 24, label: "Thinking", target: "thinking", depth: 0.9, rotate: -3, floatSeconds: 5.5,
-    m: { x: "62%", y: "75%", w: "min(28vw,140px)" }, d: { x: "63%", y: "66%", w: "clamp(110px,11vw,190px)" },
+    m: { x: "62%", y: "75%", w: "min(28vw,140px)" }, d: { x: "63%", y: "66%", w: "clamp(121px,12.1vw,209px)" },
     fx: { scale: [1, 1.08, 1] } },
   { id: "slide", sprite: "/objects/slide-sprite.webp", frames: 24, label: "Wheee", depth: 0.6, rotate: 3, floatSeconds: 6.4,
-    m: { x: "68%", y: "16%", w: "min(24vw,120px)" }, d: { x: "15%", y: "68%", w: "clamp(130px,13vw,230px)" },
+    m: { x: "68%", y: "16%", w: "min(24vw,120px)" }, d: { x: "15%", y: "68%", w: "clamp(143px,14.3vw,253px)" },
     fx: { y: [0, -8, 0] } },
 ];
 
