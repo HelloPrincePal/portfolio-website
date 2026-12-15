@@ -8,8 +8,10 @@ type Fx = { x?: number[]; y?: number[]; rotate?: number[]; scale?: number[] };
 export type ObjectSpec = {
   id: string;
   label: string;
-  /** PNG in /public/objects (transparent background). */
-  src: string;
+  /** One-row WebP sprite sheet in /public/objects (made by scripts/build-sprites.py). Frame 1 is the resting pose. */
+  sprite: string;
+  /** Number of frames in the sprite sheet. */
+  frames: number;
   /** Section to scroll to on click. Omit for toys that only play an animation. */
   target?: string;
   /** Parallax strength: bigger = moves more with the pointer. */
@@ -36,17 +38,9 @@ export function FloatingObject({
   const [hovered, setHovered] = useState(false);
   const [fired, setFired] = useState(false);
   const [canDrag, setCanDrag] = useState(false);
-  const [missing, setMissing] = useState(false);
   const dragged = useRef(false);
-  const img = useRef<HTMLImageElement>(null);
 
   useEffect(() => setCanDrag(window.matchMedia("(pointer: fine)").matches), []);
-  // The image may have already failed before hydration attached onError.
-  useEffect(() => {
-    const el = img.current;
-    if (el && el.complete && el.naturalWidth === 0) setMissing(true);
-  }, []);
-
   const x = useSpring(useTransform(px, [-1, 1], [-spec.depth * 18, spec.depth * 18]), { stiffness: 80, damping: 18 });
   const y = useSpring(useTransform(py, [-1, 1], [-spec.depth * 18, spec.depth * 18]), { stiffness: 80, damping: 18 });
 
@@ -98,13 +92,12 @@ export function FloatingObject({
           transition={{ duration: spec.floatSeconds, repeat: Infinity, ease: "easeInOut" }}
         >
           <motion.div animate={fired ? spec.fx : { x: 0, y: 0, rotate: 0, scale: 1 }} transition={{ duration: 0.8, ease: "easeInOut" }}>
-            {missing ? (
-              <div className="grid aspect-square place-items-center rounded-3xl border-2 border-dashed border-ink/25 bg-white/40 p-2 text-center text-[0.65rem] font-medium uppercase tracking-wider text-ink/50">
-                {spec.id}.png
-              </div>
-            ) : (
-              <img ref={img} src={spec.src} alt="" draggable={false} onError={() => setMissing(true)} className="block h-auto w-full" />
-            )}
+            <div
+              role="img"
+              aria-label={spec.label}
+              className="sprite aspect-square w-full"
+              style={{ backgroundImage: `url(${spec.sprite})`, "--frames": spec.frames, "--steps": spec.frames - 1 } as React.CSSProperties}
+            />
           </motion.div>
         </motion.div>
         <span className="pointer-events-none absolute left-1/2 top-full mt-1 -translate-x-1/2 whitespace-nowrap rounded-pill bg-ink px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.08em] text-paper opacity-0 transition-opacity duration-200 group-data-[active=true]:opacity-100 max-md:hidden">

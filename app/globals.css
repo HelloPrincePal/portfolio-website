@@ -69,3 +69,19 @@
 /* About: vinyl + equalizer */
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes eq { from { transform: scaleY(0.25); } to { transform: scaleY(1); } }
+
+/* Hero object sprite sheets: one row of frames, stepped through once while the object is active. */
+.sprite {
+  background-repeat: no-repeat;
+  background-position: 0 0;
+  background-size: calc(var(--frames) * 100%) 100%;
+}
+.obj[data-active="true"] .sprite {
+  animation: sprite-play 0.96s steps(var(--steps)) both;
+}
+@keyframes sprite-play {
+  to { background-position: 100% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .obj[data-active="true"] .sprite { animation: none; }
+}
