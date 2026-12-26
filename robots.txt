@@ -1,0 +1,5 @@
+# All search engines and AI assistants are welcome.
+User-agent: *
+Allow: /
+
+Sitemap: https://princepal.me/sitemap.xml
